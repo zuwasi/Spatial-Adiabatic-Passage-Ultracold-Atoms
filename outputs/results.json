@@ -1,0 +1,38 @@
+﻿{
+  "fig3a": {
+    "title": "Counter-intuitive SAP (dt = +0.12T)",
+    "final_populations": {
+      "P1": 0.0699,
+      "P2": 0.0332,
+      "P3": 0.8969
+    },
+    "interpretation": "Efficient transfer to tweezer 3, minimal middle-trap population"
+  },
+  "fig3b": {
+    "title": "Intuitive sequence (dt = -0.12T)",
+    "final_populations": {
+      "P1": 0.0699,
+      "P2": 0.8272,
+      "P3": 0.1029
+    },
+    "interpretation": "Middle trap heavily populated, poor transfer to tweezer 3"
+  },
+  "fig3c": {
+    "title": "Weaker coupling (larger d_min)",
+    "final_populations": {
+      "P1": 0.3813,
+      "P2": 0.0827,
+      "P3": 0.5360
+    },
+    "interpretation": "Insufficient coupling breaks adiabaticity, incomplete transfer"
+  },
+  "dark_state": {
+    "H_dot_D": [0.0, 0.0, 0.0],
+    "max_element": 0.0,
+    "verified": true
+  },
+  "spectral_gap": {
+    "min_gap": 3.897,
+    "adiabatic": true
+  }
+}

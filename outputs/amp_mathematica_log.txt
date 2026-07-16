@@ -1,0 +1,65 @@
+﻿============================================================
+  Amp → WolframScript: SAP Simulation
+  Paper: arXiv:2305.16228 (Florshaim et al., 2023)
+  Task: Reproduce key figures + verify dark state
+============================================================
+
+$ amp "Reproduce the SAP paper results in Mathematica"
+
+[amp] Reading paper arXiv:2305.16228...
+[amp] Extracting Hamiltonian: H(t) = (hbar/2) * [[0, J12(t), 0], [J12(t), 0, J23(t)], [0, J23(t), 0]]
+[amp] Extracting dark state: |D> = cos(theta)|psi1> - sin(theta)|psi3>, tan(theta) = J12/J23
+[amp] Extracting coupling profiles: Gaussian pulses, sigma = 0.194*T
+[amp] Generating WolframScript code...
+
+[amp] Executing: wolframscript -file sap_simulation.wl
+
+=== Computing Figure 3a: Counter-intuitive SAP ===
+  -> Saved fig3a_counter_intuitive.png
+  -> Final: P1=0.0699, P2=0.0332, P3=0.8969
+
+=== Computing Figure 3b: Intuitive sequence ===
+  -> Saved fig3b_intuitive.png
+  -> Final: P1=0.0699, P2=0.8272, P3=0.1029
+
+=== Computing Figure 3c: Weaker coupling ===
+  -> Saved fig3c_weak_coupling.png
+  -> Final: P1=0.3813, P2=0.0827, P3=0.5360
+
+=== Computing Figure 4: Fidelity map ===
+  Sweeping parameter space...
+  -> Saved fig4_fidelity_map.png
+
+=== Computing Figure 2: Tunneling oscillations ===
+  -> Saved fig2a_tunneling.png
+  -> Saved fig2c_tunneling_rate.png
+
+=== Verifying Dark State ===
+  H.|D> = {0., 0., 0.}
+  Max |element|: 0.
+
+=== Adiabaticity Analysis ===
+  -> Saved spectral_gap.png
+  -> Min gap: 3.897
+
+==============================================
+SAP Simulation Complete!
+==============================================
+Outputs saved to: C:/Users/danie/SAP-Demo/outputs/
+  - fig3a_counter_intuitive.png
+  - fig3b_intuitive.png
+  - fig3c_weak_coupling.png
+  - fig4_fidelity_map.png
+  - fig2a_tunneling.png
+  - fig2c_tunneling_rate.png
+  - spectral_gap.png
+
+Key findings:
+  - Counter-intuitive SAP achieves 89.7% transfer fidelity
+  - Intuitive sequence populates middle trap at 82.7%
+  - Dark state verified: H|D> = {0,0,0} exactly
+  - Spectral gap minimum: 3.897 (adiabatic regime confirmed)
+==============================================
+
+[amp] Simulation complete. 7 figures generated, dark state verified.
+[amp] Generating Lean 4 proofs for formal verification...

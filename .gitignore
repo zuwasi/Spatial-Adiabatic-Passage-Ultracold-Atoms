@@ -1,0 +1,18 @@
+﻿# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Wolfram
+*.nb~$*
+*.wl~$*
+
+# Lean
+.lake/
+build/
+*.olean
+*.trace
+
+# Temp
+*.tmp
+*~
